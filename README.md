@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudyCircle — Community Learning Groups
 
-## Getting Started
+**Live Site:** [https://study-circle-rosy.vercel.app] (https://study-circle-rosy.vercel.app)
 
-First, run the development server:
+StudyCircle is a full-stack community learning platform where students and learners can create, discover, and join local study groups to collaborate and grow together.
 
+---
+
+## Key Features
+
+- **User Authentication:**
+  - **Email & Password Registration/Login:** Full user registration (with Name, Email, Photo-URL, and strict password validation) and secure email/password login powered by Better Auth.
+  - **Google OAuth Login:** One-click sign-in and registration using Google.
+- **Full CRUD Operations:**
+  - **Create:** Authenticated users can start new study groups with custom topics, descriptions, locations, and member limits.
+  - **Read:** Browse all available community groups on the home and "All Groups" pages, and view detailed group information.
+  - **Update:** Group creators can edit and update their existing study group details anytime.
+  - **Delete:** Group creators can remove their study groups with confirmation prompts.
+- **Responsive & Accessible UI:** Clean, mobile-first interface built with Tailwind CSS and DaisyUI, featuring toast feedback and dark/light theme toggling.
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, DaisyUI, React Hot Toast
+- **Authentication:** Better Auth (Email & Password + Google OAuth, JWT Plugin)
+- **Backend & Database:** Node.js, Express REST API, MongoDB
+- **Deployment:** Vercel
+
+---
+
+## Getting Started (Local Setup)
+
+### 1. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com
+cd your-repo-name
 ```
 
-Open [NEXT_PUBLIC_SERVER_URL](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configure Environment Variables
+Create a `.env.local` file in the root directory and add the following variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+MONGODB_URI=your_mongodb_connection_string
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your_32_character_random_secret
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+NEXT_PUBLIC_API_URL=https://vercel.app
+```
 
-## Learn More
+### 4. Run the Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Future Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] **GitHub OAuth Login:** Add social login credentials with GitHub alongside Email/Password and Google authentication.
+- [ ] **Real-Time Group Chat:** Enable live messaging inside study circles.
+- [ ] **Email Notifications:** Notify members when new sessions are scheduled.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
