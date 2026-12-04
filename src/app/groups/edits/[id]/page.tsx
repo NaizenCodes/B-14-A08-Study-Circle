@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 
-export default function EditGroupPage() {
+function EditGroupContent() {
   const { id } = useParams();
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -182,5 +182,19 @@ export default function EditGroupPage() {
         </div>
       </form>
     </div>
+  );
+}
+
+export default function EditGroupPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center min-h-[60vh]">
+          <span className="loading loading-spinner loading-lg"></span>
+        </div>
+      }
+    >
+      <EditGroupContent />
+    </Suspense>
   );
 }

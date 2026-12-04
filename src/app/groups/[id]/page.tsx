@@ -1,17 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { Suspense, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
 
-export default function GroupDetailsPage() {
+function GroupDetailsContent() {
   const { id } = useParams();
   const [group, setGroup] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const { data: session } = authClient.useSession();
 
   useEffect(() => {
+    if (!id) return;
     apiFetch(`/groups/${id}`)
       .then(setGroup)
       .catch((err) => toast.error(err.message))
@@ -29,7 +31,6 @@ export default function GroupDetailsPage() {
         body: JSON.stringify({ email: session.user.email }),
       });
       toast.success("Joined successfully!");
-      // refresh
       const updated = await apiFetch(`/groups/${id}`);
       setGroup(updated);
     } catch (err: any) {
@@ -69,5 +70,13 @@ export default function GroupDetailsPage() {
       {isMember && <div className="badge badge-success badge-lg">You are a member</div>}
       {isCreator && <div className="badge badge-info badge-lg">You are the creator</div>}
     </div>
+  );
+}
+
+export default function GroupDetailsPage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading...</div>}>
+      <GroupDetailsContent />
+    </Suspense>
   );
 }

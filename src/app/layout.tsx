@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import { Toaster } from "react-hot-toast";
+import { Suspense } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -33,10 +34,12 @@ export default async function RootLayout({
       >
         <ThemeProvider>
           <div className="min-h-screen flex flex-col bg-base-100">
-            <Navbar />
+            <Suspense fallback={<div className="h-16 bg-base-100" />}>
+              <Navbar />
+            </Suspense>
             <main className="flex-1 bg-base-100">{children}</main>
 
-            {/*Footer */}
+            {/* Footer */}
             <footer className="footer footer-center p-8 bg-[#ede6db] dark:bg-base-200 text-[#2b1d1f] dark:text-base-content border-t border-[#bf1945]/20">
               <aside className="space-y-1">
                 <p className="font-extrabold text-xl text-primary tracking-tight">
